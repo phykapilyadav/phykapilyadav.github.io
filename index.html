@@ -1,211 +1,266 @@
-<script>
-    (function () {
-      function showTab(tabId, clickedBtn) {
-        var sections = document.querySelectorAll('.tab-section');
-        var buttons = document.querySelectorAll('.nav-tabs button');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapil Yadav | Computational Materials Science</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    h1, h2, h3 { font-family: Georgia, serif; }
 
-        for (var i = 0; i < sections.length; i++) {
-          sections[i].classList.remove('active');
-          sections[i].style.display = 'none';
-        }
-        for (var j = 0; j < buttons.length; j++) {
-          buttons[j].classList.remove('active');
-        }
+    /* Hero */
+    .hero {
+      background: #0f2744;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px 30px;
+      border-bottom: 4px solid #b8860b;
+    }
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid #fff;
+      margin-bottom: 12px;
+      background: #cbd5e1;
+    }
+    .hero h1 { font-size: 2em; margin-bottom: 4px; }
+    .hero p { font-size: 0.96em; color: #dbe4ee; margin-bottom: 14px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .links a {
+      padding: 6px 13px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-cv { background: #b8860b; color: #fff; }
+    .btn-link { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
 
-        var activeSection = document.getElementById(tabId);
-        if (activeSection) {
-          activeSection.classList.add('active');
-          activeSection.style.display = 'block';
-        }
-        if (clickedBtn) {
-          clickedBtn.classList.add('active');
-        }
-        if (tabId === 'research') {
-          setTimeout(drawAllCharts, 50);
-        }
-      }
+    /* Navigation */
+    nav {
+      background: #1b365d;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: #dbe4ee;
+      padding: 13px 16px;
+      font-family: Georgia, serif;
+      font-size: 0.95em;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    nav button.active, nav button:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border-bottom-color: #b8860b;
+    }
 
-      window.openTab = showTab;
+    /* Main Content */
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .tab {
+      display: none;
+      background: #fff;
+      padding: 26px;
+      border-radius: 6px;
+      border: 1px solid #dce3ec;
+    }
+    .tab.active { display: block; }
+    h2 {
+      color: #0f2744;
+      border-bottom: 2px solid #0f2744;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 1.45em;
+    }
+    h3 { color: #2c4c74; margin: 16px 0 6px; font-size: 1.12em; }
+    p { margin-bottom: 12px; }
+    ul { margin: 6px 0 14px 20px; }
+    li { margin-bottom: 6px; }
+    a { color: #1b365d; font-weight: 600; }
 
-      window.setTheme = function (theme, btn) {
-        document.documentElement.setAttribute('data-theme', theme);
-        var tBtns = document.querySelectorAll('.theme-btn');
-        for (var i = 0; i < tBtns.length; i++) {
-          tBtns[i].classList.remove('active');
-        }
-        if (btn) btn.classList.add('active');
-        setTimeout(drawAllCharts, 50);
-      };
+    /* Cards & Gallery */
+    .card {
+      background: #f8fafc;
+      border: 1px solid #dce3ec;
+      border-left: 4px solid #1b365d;
+      padding: 16px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .gallery figure {
+      background: #f8fafc;
+      border: 1px solid #dce3ec;
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #cbd5e1;
+    }
+    .gallery figcaption { padding: 8px 10px; font-size: 0.88em; color: #334155; }
 
-      window.openLightbox = function (src, caption) {
-        var img = document.getElementById('lightbox-img');
-        var cap = document.getElementById('lightbox-caption');
-        var box = document.getElementById('lightbox');
-        if (img && cap && box) {
-          img.src = src;
-          cap.textContent = caption;
-          box.classList.add('open');
-        }
-      };
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.84em;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
 
-      window.closeLightbox = function () {
-        var box = document.getElementById('lightbox');
-        if (box) box.classList.remove('open');
-      };
+  <header class="hero">
+    <img src="kapil.jpg" alt="Kapil Yadav" class="profile-pic">
+    <h1>Kapil Yadav</h1>
+    <p>M.Tech Scholar &bull; Materials Science Centre, IIT Kharagpur<br>
+       First-Principles DFT &bull; Topological Quantum Materials &bull; OER Electrocatalysis</p>
+    <div class="links">
+      <a href="mailto:yadavkappil@gmail.com?subject=CV%20Request%20-%20Kapil%20Yadav" class="btn-cv">Request CV (Email)</a>
+      <a href="https://orcid.org/0009-0000-2209-4333" target="_blank" rel="noopener" class="btn-link">ORCID</a>
+      <a href="https://www.linkedin.com/in/kapil-yadav-71a1b0191" target="_blank" rel="noopener" class="btn-link">LinkedIn</a>
+      <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank" rel="noopener" class="btn-link">ResearchGate</a>
+    </div>
+  </header>
 
-      function getVar(name, fallback) {
-        try {
-          var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-          return v || fallback;
-        } catch (e) {
-          return fallback;
-        }
-      }
+  <nav>
+    <button type="button" class="active" onclick="openTab('about', this)">About</button>
+    <button type="button" onclick="openTab('research', this)">Research</button>
+    <button type="button" onclick="openTab('gallery', this)">Gallery</button>
+    <button type="button" onclick="openTab('publications', this)">Publications</button>
+    <button type="button" onclick="openTab('contact', this)">Contact</button>
+  </nav>
 
-      function drawMagDosChart() {
-        var c = document.getElementById('magDosChart');
-        if (!c || !c.getContext) return;
-        var ctx = c.getContext('2d');
-        ctx.clearRect(0, 0, c.width, c.height);
+  <main class="container">
 
-        var textCol = getVar('--text', '#1e293b');
-        var primary = getVar('--secondary', '#2c4c74');
-        var accent = getVar('--accent', '#b8860b');
-        var borderCol = getVar('--border', '#dce3ec');
+    <!-- ABOUT -->
+    <section id="about" class="tab active">
+      <h2>About Me</h2>
+      <p>
+        I am a computational materials science researcher in the <strong>Joint M.Tech&ndash;Ph.D. program</strong>
+        at the <strong>Materials Science Centre, IIT Kharagpur</strong>. My research focuses on first-principles
+        Density Functional Theory (DFT), non-collinear spin&ndash;orbit coupling (SOC), chiral topological materials,
+        and spin-dependent oxygen evolution reaction (OER) electrocatalysis.
+      </p>
+      <h3>Education</h3>
+      <ul>
+        <li><strong>Joint M.Tech&ndash;Ph.D. in Materials Science &amp; Engineering</strong> &mdash; IIT Kharagpur (Expected May 2027)</li>
+        <li><strong>M.Sc. in Physics (Electronics)</strong> &mdash; Dr. RML Avadh University, Ayodhya (2021)</li>
+        <li><strong>B.Sc. in Physics, Chemistry &amp; Mathematics</strong> &mdash; VBS Purvanchal University, Jaunpur (2015)</li>
+      </ul>
+      <h3>Technical Skills</h3>
+      <ul>
+        <li><strong>Simulation Codes:</strong> VASP (vasp_ncl/SOC), Wannier90, Quantum ESPRESSO, SIESTA</li>
+        <li><strong>Programming &amp; HPC:</strong> Python (NumPy, Pandas, Matplotlib), FORTRAN, Bash, Linux, SLURM</li>
+        <li><strong>Visualization:</strong> VESTA, Materials Studio, Grace (qtgrace)</li>
+      </ul>
+    </section>
 
-        var labels = ['Pristine', '1Fe-1Pb-1Se', '2Fe-2Pb', '2Fe-2Pb-2Se'];
-        var mag = [0.036, 8.73, 7.61, 0.26];
-        var dos = [27, 32, 19, 47];
+    <!-- RESEARCH -->
+    <section id="research" class="tab">
+      <h2>Research Projects</h2>
 
-        var baseY = 185, chartH = 140;
-        ctx.strokeStyle = borderCol;
-        ctx.beginPath();
-        ctx.moveTo(35, baseY);
-        ctx.lineTo(360, baseY);
-        ctx.stroke();
+      <div class="card">
+        <h3>1. Topological Quantum Control in Chiral RhBiS for OER Electrocatalysis</h3>
+        <p><em>IIT Kharagpur &bull; Supervisor: Dr. Ahin Roy &bull; May 2026 &ndash; Present</em></p>
+        <ul>
+          <li>First-principles DFT+SOC study of surface-doped chiral RhBiS (Fe, Pb, Se) for spin-dependent OER electrocatalysis.</li>
+          <li>Computed unit-cell magnetic moments (0.036 &mu;<sub>B</sub> pristine; 8.73 &mu;<sub>B</sub> 1Fe&ndash;1Pb&ndash;1Se; 7.61 &mu;<sub>B</sub> 2Fe&ndash;2Pb; 0.26 &mu;<sub>B</sub> 2Fe&ndash;2Pb&ndash;2Se) and Fermi-level DOS (27, 32, 19, and 47 states/eV).</li>
+          <li>Mapped 2D k<sub>y</sub>&ndash;k<sub>z</sub> spin textures (bands 847&ndash;851) using Python.</li>
+          <li>Via CHE modeling, SOC reduced the rate-limiting O<sub>2</sub> desorption barrier from 2.40 eV to 2.23 eV (overpotential: 1.17 V &rarr; 1.00 V).</li>
+        </ul>
+      </div>
 
-        for (var i = 0; i < labels.length; i++) {
-          var x = 55 + i * 78;
-          var mh = (mag[i] / 10) * chartH;
-          var dh = (dos[i] / 55) * chartH;
+      <div class="card">
+        <h3>2. Surface Reactivity of BaMnO<sub>3</sub> and Ba<sub>6</sub>Mn<sub>24</sub>O<sub>48</sub></h3>
+        <p><em>IIT Kharagpur &bull; Completed Study</em></p>
+        <ul>
+          <li>DFT calculations in VASP for Cl<sup>&minus;</sup> and C<sub>2</sub>O<sub>4</sub><sup>2&minus;</sup> adsorption on BaMnO<sub>3</sub> (001) and Ba<sub>6</sub>Mn<sub>24</sub>O<sub>48</sub> (110) surfaces.</li>
+          <li>Analyzed adsorption energies, charge redistribution, and electronic-structure shifts.</li>
+        </ul>
+      </div>
+    </section>
 
-          ctx.fillStyle = accent;
-          ctx.fillRect(x, baseY - mh, 20, mh);
-          ctx.fillStyle = primary;
-          ctx.fillRect(x + 24, baseY - dh, 20, dh);
+    <!-- GALLERY -->
+    <section id="gallery" class="tab">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <figure>
+          <img src="IIT_Kharagpur_Main_Building.jpg" alt="IIT Kharagpur Main Building" loading="lazy">
+          <figcaption><strong>IIT Kharagpur</strong> &mdash; Main Building</figcaption>
+        </figure>
+        <figure>
+          <img src="download.png" alt="Materials Science Centre, IIT Kharagpur" loading="lazy" style="object-fit:contain; background:#0f2744;">
+          <figcaption><strong>Materials Science Centre</strong> &mdash; IIT Kharagpur</figcaption>
+        </figure>
+        <figure>
+          <img src="kapil.jpg" alt="Kapil Yadav" loading="lazy" style="object-position:top;">
+          <figcaption><strong>Kapil Yadav</strong> &mdash; M.Tech Scholar</figcaption>
+        </figure>
+      </div>
+    </section>
 
-          ctx.fillStyle = textCol;
-          ctx.font = '10px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(labels[i], x + 22, baseY + 14);
-          ctx.fillText(mag[i].toFixed(2), x + 10, baseY - mh - 4);
-          ctx.fillText(String(dos[i]), x + 34, baseY - dh - 4);
-        }
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="tab">
+      <h2>Publications</h2>
+      <div class="card">
+        <p><strong>Probing interplay of light momentum and fluid mechanics in two-layer liquids.</strong></p>
+        <p><em>Physical Review Fluids</em>, 9(3), 034801 (March 2024).</p>
+        <p style="margin:0;">DOI: <a href="https://doi.org/10.1103/PhysRevFluids.9.034801" target="_blank" rel="noopener">10.1103/PhysRevFluids.9.034801</a></p>
+      </div>
+    </section>
 
-        ctx.fillStyle = accent; ctx.fillRect(100, 12, 10, 10);
-        ctx.fillStyle = textCol; ctx.textAlign = 'left'; ctx.fillText('Mag. (uB)', 114, 21);
-        ctx.fillStyle = primary; ctx.fillRect(195, 12, 10, 10);
-        ctx.fillStyle = textCol; ctx.fillText('DOS (states/eV)', 209, 21);
-      }
+    <!-- CONTACT -->
+    <section id="contact" class="tab">
+      <h2>Contact</h2>
+      <p>Open to Ph.D. positions starting <strong>June 2027</strong> in computational condensed matter physics, topological materials, and electrocatalysis.</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:yadavkappil@gmail.com">yadavkappil@gmail.com</a> | <a href="mailto:kapilphy25@kgpian.iitkgp.ac.in">kapilphy25@kgpian.iitkgp.ac.in</a></li>
+        <li><strong>Address:</strong> Materials Science Centre, IIT Kharagpur, West Bengal 721302, India</li>
+        <li><strong>CV:</strong> Available upon email request</li>
+      </ul>
+    </section>
 
-      function drawOerChart() {
-        var c = document.getElementById('oerChart');
-        if (!c || !c.getContext) return;
-        var ctx = c.getContext('2d');
-        ctx.clearRect(0, 0, c.width, c.height);
+  </main>
 
-        var textCol = getVar('--text', '#1e293b');
-        var primary = getVar('--secondary', '#2c4c74');
-        var accent = getVar('--accent', '#b8860b');
-        var borderCol = getVar('--border', '#dce3ec');
+  <footer>&copy; 2026 Kapil Yadav &bull; IIT Kharagpur</footer>
 
-        var baseY = 185, chartH = 135;
-        ctx.strokeStyle = borderCol;
-        ctx.beginPath(); ctx.moveTo(40, baseY); ctx.lineTo(350, baseY); ctx.stroke();
-
-        var bars = [
-          { label: 'No SOC', val: 2.40, col: primary, x: 95 },
-          { label: 'With SOC', val: 2.23, col: accent, x: 225 }
-        ];
-        for (var i = 0; i < bars.length; i++) {
-          var b = bars[i];
-          var h = (b.val / 2.8) * chartH;
-          ctx.fillStyle = b.col;
-          ctx.fillRect(b.x, baseY - h, 65, h);
-          ctx.fillStyle = textCol;
-          ctx.font = 'bold 12px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(b.val.toFixed(2) + ' eV', b.x + 32, baseY - h - 7);
-          ctx.font = '11px sans-serif';
-          ctx.fillText(b.label, b.x + 32, baseY + 16);
-        }
-
-        ctx.fillStyle = textCol;
-        ctx.font = '11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Overpotential: 1.17 V to 1.00 V (0.17 V drop)', 195, 22);
-      }
-
-      function drawSpinTexture() {
-        var c = document.getElementById('spinCanvas');
-        if (!c || !c.getContext) return;
-        var ctx = c.getContext('2d');
-        ctx.clearRect(0, 0, c.width, c.height);
-
-        var cx = c.width / 2, cy = c.height / 2;
-        var accent = getVar('--accent', '#b8860b');
-        var secondary = getVar('--secondary', '#2c4c74');
-        var borderCol = getVar('--border', '#dce3ec');
-        var textCol = getVar('--text', '#1e293b');
-
-        ctx.strokeStyle = borderCol;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 78, 0, Math.PI * 2);
-        ctx.stroke();
-
-        for (var gx = -3; gx <= 3; gx++) {
-          for (var gy = -2; gy <= 2; gy++) {
-            var x = cx + gx * 42;
-            var y = cy + gy * 34;
-            var dx = x - cx, dy = y - cy;
-            var r = Math.sqrt(dx * dx + dy * dy) || 1;
-            var vx = (-dy / r) * 12;
-            var vy = (dx / r) * 12;
-
-            var col = (gx + gy) % 2 === 0 ? accent : secondary;
-            ctx.strokeStyle = col;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.moveTo(x - vx * 0.5, y - vy * 0.5);
-            ctx.lineTo(x + vx * 0.7, y + vy * 0.7);
-            ctx.stroke();
-
-            ctx.fillStyle = col;
-            ctx.beginPath();
-            ctx.arc(x + vx * 0.7, y + vy * 0.7, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.fillStyle = textCol;
-        ctx.font = '11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('ky', cx, c.height - 8);
-        ctx.fillText('kz', 16, cy + 4);
-      }
-
-      window.drawAllCharts = function () {
-        try {
-          drawMagDosChart();
-          drawOerChart();
-          drawSpinTexture();
-        } catch (err) {
-          console.log('Chart draw error:', err);
-        }
-      };
-
-      // Also attach click listeners directly in case inline onclick is blocked
-      document.addEventListener('DOMContentLoaded', function () {
-        drawAllCharts();
-      });
-    })();
+  <script>
+    function openTab(id, btn) {
+      var tabs = document.querySelectorAll('.tab');
+      var btns = document.querySelectorAll('nav button');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
   </script>
+
+</body>
+</html>

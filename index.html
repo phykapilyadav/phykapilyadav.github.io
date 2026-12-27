@@ -83,7 +83,7 @@ main > section.is-active{display:block;animation:panelIn .2s ease-out}
 .mission-text p{font-size:.94rem;line-height:1.65;color:#52616d;margin:0 0 12px}
 
 .section{background:#fff;padding:48px 0 58px}
-.section-inner{max-width:920px;margin:auto}
+.section-inner{max-width:980px;margin:auto}
 .section h2{font-size:1.65rem;color:#102b45;margin:0 0 18px}
 .section h3{font-size:1.08rem;color:#173d59;margin:0 0 7px}
 .section p{margin:0 0 10px}
@@ -99,21 +99,44 @@ li{margin:5px 0}
 .skill span{font-size:.9rem;color:var(--muted)}
 .contact-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px}
 
-.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.gallery-card{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
-.gallery-visual{height:185px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#c7e9f4;background:radial-gradient(circle at 20% 30%,#0e6790,transparent 35%),radial-gradient(circle at 80% 65%,#124d77,transparent 35%),linear-gradient(135deg,#06172b,#0b2b49);position:relative}
-.gallery-visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#6cd5ef22 1px,transparent 1px),linear-gradient(90deg,#6cd5ef22 1px,transparent 1px);background-size:22px 22px;opacity:.7}
-.gallery-visual span{position:relative;font-weight:750;font-size:.9rem;letter-spacing:.04em}
-.gallery-caption{padding:12px 14px}
-.gallery-caption strong{display:block;color:#173d59;font-size:.95rem}
-.gallery-caption small{color:#687887;font-size:.8rem}
+/* SCIENTIFIC GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gallery-card{
+  overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff;
+  cursor:pointer;transition:transform .18s ease, box-shadow .18s ease;
+  display:flex;flex-direction:column;
+}
+.gallery-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(6,23,43,.1)}
+.gallery-img-wrap{
+  background:#fff;padding:12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;height:270px;
+}
+.gallery-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.gallery-caption{padding:14px 16px;flex:1}
+.gallery-caption .fig-tag{
+  display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:#087e83;background:#e8f4f4;
+  padding:2px 7px;border-radius:3px;margin-bottom:6px;
+}
+.gallery-caption strong{display:block;color:#102b45;font-size:.98rem;margin-bottom:5px}
+.gallery-caption p{color:#52616d;font-size:.86rem;line-height:1.5;margin:0}
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;position:fixed;inset:0;background:rgba(4,12,24,.92);z-index:999;
+  align-items:center;justify-content:center;flex-direction:column;padding:20px;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:80vh;background:#fff;border-radius:4px;padding:6px}
+.lightbox p{color:#e2e8f0;margin-top:12px;font-size:.94rem;max-width:820px;text-align:center}
+.lightbox-close{position:absolute;top:16px;right:26px;color:#fff;font-size:2.2rem;cursor:pointer;line-height:1}
 
 footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size:.82rem}
 
 @media(max-width:760px){
  .portfolio-nav .nav-inner{align-items:flex-start;flex-direction:column;padding:8px 0}
  .portfolio-nav .nav-items{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
- .gallery-grid{grid-template-columns:1fr 1fr}
+ .gallery-grid{grid-template-columns:1fr}
 }
 @media(max-width:680px){
  .shell{width:calc(100% - 28px)}
@@ -125,7 +148,6 @@ footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size
  .portrait{max-width:340px;margin:auto}
  .cards,.skills{grid-template-columns:1fr}
 }
-@media(max-width:440px){.gallery-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -237,15 +259,57 @@ footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size
 
  <section class="section" id="gallery">
   <div class="shell section-inner">
-   <h2>Research Gallery</h2>
-   <p class="muted" style="margin-bottom:18px">A visual record of computational structures, electronic properties and simulation workflows. Replace these labelled panels with your own VASP figures when ready.</p>
+   <h2>Simulated Results &amp; Research Gallery</h2>
+   <p class="muted" style="margin-bottom:20px">First-principles DFT and non-collinear SOC simulation results for pristine and co-doped chiral RhBiS surfaces. Click any figure to view it full-screen.</p>
+
    <div class="gallery-grid">
-    <article class="gallery-card"><div class="gallery-visual"><span>CRYSTAL STRUCTURE · RhBiS</span></div><div class="gallery-caption"><strong>Crystal and slab models</strong><small>Suggested file: rhbis-structure.png</small></div></article>
-    <article class="gallery-card"><div class="gallery-visual"><span>BAND STRUCTURE</span></div><div class="gallery-caption"><strong>Electronic band structure</strong><small>Suggested file: band-structure.png</small></div></article>
-    <article class="gallery-card"><div class="gallery-visual"><span>DOS / PDOS</span></div><div class="gallery-caption"><strong>Total and projected DOS</strong><small>Suggested file: dos-pdos.png</small></div></article>
-    <article class="gallery-card"><div class="gallery-visual"><span>SPIN TEXTURE · k-SPACE</span></div><div class="gallery-caption"><strong>Non-collinear spin texture</strong><small>Suggested file: spin-texture.png</small></div></article>
-    <article class="gallery-card"><div class="gallery-visual"><span>BERRY CURVATURE</span></div><div class="gallery-caption"><strong>Berry-curvature distribution</strong><small>Suggested file: berry-curvature.png</small></div></article>
-    <article class="gallery-card"><div class="gallery-visual"><span>OER FREE-ENERGY</span></div><div class="gallery-caption"><strong>OER reaction free-energy diagram</strong><small>Suggested file: oer-free-energy.png</small></div></article>
+    <!-- FIGURE 1: BAND STRUCTURE -->
+    <article class="gallery-card" onclick="openLightbox('Untitled.png', 'Fig. 1: Electronic band structure (E − E_F from −0.1 to +0.1 eV) along Γ–Y–S–Z–Γ showing dispersive metallic states crossing the Fermi level.')">
+     <div class="gallery-img-wrap">
+      <img src="Untitled.png" alt="Electronic band structure along Gamma-Y-S-Z-Gamma" loading="lazy">
+     </div>
+     <div class="gallery-caption">
+      <span class="fig-tag">Fig. 1 · Electronic Structure</span>
+      <strong>Band Structure Near the Fermi Level (Γ–Y–S–Z–Γ)</strong>
+      <p>Low-energy electronic dispersion within E − E<sub>F</sub> = [−0.1, +0.1] eV along the high-symmetry Brillouin-zone path. Multiple bands cross and approach the Fermi level near Γ, Y, and S, reflecting conductive surface states accessible to charge transfer during OER.</p>
+     </div>
+    </article>
+
+    <!-- FIGURE 2: MAGNETIC MOMENTS -->
+    <article class="gallery-card" onclick="openLightbox('Picture1123.png', 'Fig. 2: Atom-projected vs. total cell magnetic moments (μ_B) across pristine and co-doped RhBiS configurations.')">
+     <div class="gallery-img-wrap">
+      <img src="Picture1123.png" alt="Magnetic moment comparison across doped RhBiS configurations" loading="lazy">
+     </div>
+     <div class="gallery-caption">
+      <span class="fig-tag">Fig. 2 · Magnetism</span>
+      <strong>Induced Magnetic Moments Across Co-Doped Slabs</strong>
+      <p>Comparison of atom-projected and total unit-cell magnetic moments (μ<sub>B</sub>) for Pristine, Fe–Pb–Se-doped, 2Fe–2Pb-doped, and 2Fe–2Pb–2Se-doped RhBiS. While pristine RhBiS is nearly non-magnetic, Fe–Pb–Se and 2Fe–2Pb doping strongly induce net magnetization (~8.73 μ<sub>B</sub> and ~7.61 μ<sub>B</sub>), whereas 2Fe–2Pb–2Se suppresses it.</p>
+     </div>
+    </article>
+
+    <!-- FIGURE 3: TOTAL DOS -->
+    <article class="gallery-card" onclick="openLightbox('Picture321.png', 'Fig. 3: Total Density of States (DOS, states/eV) around the Fermi level (E − E_F from −0.5 to +0.5 eV) for pristine and doped RhBiS.')">
+     <div class="gallery-img-wrap">
+      <img src="Picture321.png" alt="Total DOS for pristine and doped RhBiS" loading="lazy">
+     </div>
+     <div class="gallery-caption">
+      <span class="fig-tag">Fig. 3 · Density of States</span>
+      <strong>Total DOS Near E<sub>F</sub> for Pristine &amp; Co-Doped RhBiS</strong>
+      <p>Total density of states (states/eV) over [−0.5, +0.5] eV comparing Pristine (black), 1Fe–1Pb–1Se (red), 2Fe–2Pb (green), and 2Fe–2Pb–2Se (blue). Co-doping significantly tunes electronic state availability at E<sub>F</sub>, ranging from a minimum in 2Fe–2Pb (~19 states/eV) to a peak in 2Fe–2Pb–2Se (~47 states/eV).</p>
+     </div>
+    </article>
+
+    <!-- FIGURE 4: SPIN TEXTURE -->
+    <article class="gallery-card" onclick="openLightbox('bands_847_850_2x2_PRL.jpg', 'Fig. 4: Momentum-resolved non-collinear 2D spin texture (max S_∥ = 0.657) for bands 847–850 in the k_y–k_z plane.')">
+     <div class="gallery-img-wrap">
+      <img src="bands_847_850_2x2_PRL.jpg" alt="2D Spin texture for bands 847 to 850" loading="lazy">
+     </div>
+     <div class="gallery-caption">
+      <span class="fig-tag">Fig. 4 · Non-Collinear SOC</span>
+      <strong>k<sub>y</sub>–k<sub>z</sub> Spin Texture (Bands 847–850, max S<sub>∥</sub> = 0.657)</strong>
+      <p>2×2 momentum-resolved spin-texture maps across the Fermi window: Band 847 (−0.100 to −0.003 eV), Band 848 (−0.082 to 0.024 eV), Band 849 (−0.012 to 0.073 eV), and Band 850 (0.018 to 0.098 eV). Arrows show in-plane spin vectors (S<sub>y</sub>, S<sub>z</sub>) while colour denotes projected S<sub>x</sub>, revealing pronounced spin–momentum locking.</p>
+     </div>
+    </article>
    </div>
   </div>
  </section>
@@ -264,6 +328,13 @@ footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size
   </div>
  </section>
 </main>
+
+<!-- FULLSCREEN LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+ <span class="lightbox-close">&times;</span>
+ <img id="lightbox-img" src="" alt="">
+ <p id="lightbox-caption"></p>
+</div>
 
 <footer>© <span id="year">2026</span> Kapil Yadav · Computational Materials Science · IIT Kharagpur</footer>
 
@@ -285,8 +356,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     });
 
     navLinks.forEach(function (link) {
-      var isCurrent = link.getAttribute("data-tab") === target.id;
-      if (isCurrent) {
+      if (link.getAttribute("data-tab") === target.id) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
@@ -316,6 +386,15 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
   openTab(window.location.hash.slice(1) || "about", false);
 })();
+
+function openLightbox(src, caption) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox-caption").textContent = caption;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
 </script>
 </body>
 </html>

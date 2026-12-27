@@ -1,19 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="navy">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kapil Yadav | Computational Materials Science &amp; DFT</title>
   <style>
-    :root {
-      --navy: #0f2744;
-      --slate: #2c4c74;
+    /* ===== COLOUR THEMES ===== */
+    :root, [data-theme="navy"] {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --nav-bg: #0f2744;
+      --nav-text: #dbe4ee;
+      --primary: #0f2744;
+      --secondary: #2c4c74;
       --accent: #b8860b;
-      --bg: #f5f7fa;
-      --card: #ffffff;
       --text: #1e293b;
       --muted: #526071;
       --border: #dce3ec;
+      --hero-overlay: linear-gradient(120deg, rgba(15, 39, 68, 0.80) 0%, rgba(15, 39, 68, 0.62) 100%);
+      --shadow: 0 4px 18px rgba(15, 39, 68, 0.06);
+    }
+
+    [data-theme="grey"] {
+      --bg: #f2f2f2;
+      --surface: #ffffff;
+      --surface-alt: #f7f7f7;
+      --nav-bg: #222222;
+      --nav-text: #e0e0e0;
+      --primary: #1a1a1a;
+      --secondary: #4a4a4a;
+      --accent: #6b7280;
+      --text: #222222;
+      --muted: #666666;
+      --border: #d9d9d9;
+      --hero-overlay: linear-gradient(120deg, rgba(24, 24, 24, 0.82) 0%, rgba(45, 45, 45, 0.68) 100%);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --nav-bg: #090d13;
+      --nav-text: #c9d1d9;
+      --primary: #e6edf3;
+      --secondary: #79c0ff;
+      --accent: #d29922;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --border: #30363d;
+      --hero-overlay: linear-gradient(120deg, rgba(9, 13, 19, 0.86) 0%, rgba(13, 17, 23, 0.72) 100%);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,23 +60,23 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.68;
+      line-height: 1.66;
       font-size: 15.5px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
 
-    /* FULL-WIDTH SCIENTIFIC HERO BANNER */
+    /* ===== HERO BANNER ===== */
     .hero {
       position: relative;
-      background: linear-gradient(120deg, rgba(15, 39, 68, 0.78) 0%, rgba(15, 39, 68, 0.58) 100%),
-                  url('IIT_Kharagpur_Main_Building.jpg') center/cover no-repeat;
+      background: var(--hero-overlay), url('IIT_Kharagpur_Main_Building.jpg') center/cover no-repeat;
       color: #ffffff;
-      padding: 68px 24px 58px;
+      padding: 64px 24px 54px;
       border-bottom: 4px solid var(--accent);
     }
     .hero-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -46,8 +84,8 @@
       flex-wrap: wrap;
     }
     .profile-pic {
-      width: 158px;
-      height: 158px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
       object-fit: cover;
       object-position: top;
@@ -57,88 +95,129 @@
       flex-shrink: 0;
     }
     .hero-text h1 {
-      font-size: 2.55em;
+      font-size: 2.5em;
       letter-spacing: 0.4px;
       margin-bottom: 6px;
       font-weight: 700;
     }
     .hero-role {
-      font-size: 1.12em;
+      font-size: 1.1em;
       color: #e2e8f0;
       margin-bottom: 8px;
       font-weight: 500;
     }
     .hero-tags {
-      font-size: 0.94em;
+      font-size: 0.93em;
       color: #cbd5e1;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .hero-links {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      align-items: center;
     }
-    .hero-links a {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      padding: 6px 14px;
+    .btn-link, .btn-cv {
+      padding: 7px 15px;
       border-radius: 4px;
       font-size: 0.88em;
       text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
-    .hero-links a:hover {
+    .btn-link {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.38);
+      color: #fff;
+    }
+    .btn-link:hover {
       background: #fff;
-      color: var(--navy);
+      color: #0f2744;
+    }
+    .btn-cv {
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #fff;
+    }
+    .btn-cv:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
     }
 
-    /* STICKY NAVIGATION BAR */
+    /* ===== STICKY NAV + THEME SWITCHER ===== */
     nav {
-      background-color: var(--navy);
+      background-color: var(--nav-bg);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
     .nav-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0 10px;
+    }
+    .nav-tabs {
+      display: flex;
       flex-wrap: wrap;
     }
-    nav button {
+    .nav-tabs button {
       background: none;
       border: none;
-      color: #dbe4ee;
-      padding: 15px 22px;
+      color: var(--nav-text);
+      padding: 15px 18px;
       font-family: Georgia, serif;
-      font-size: 0.96em;
-      letter-spacing: 0.3px;
+      font-size: 0.95em;
       cursor: pointer;
       border-bottom: 3px solid transparent;
       transition: all 0.2s ease;
     }
-    nav button:hover, nav button.active {
+    .nav-tabs button:hover, .nav-tabs button.active {
       background-color: rgba(255,255,255,0.08);
       color: #ffffff;
       border-bottom: 3px solid var(--accent);
     }
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+    }
+    .theme-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 0.8em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .theme-btn:hover, .theme-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
 
-    /* MAIN CONTAINER */
+    /* ===== MAIN CONTENT ===== */
     .container {
-      max-width: 1020px;
-      margin: 34px auto;
+      max-width: 1040px;
+      margin: 32px auto;
       padding: 0 20px;
     }
     .tab-section {
       display: none;
-      background: var(--card);
-      padding: 36px 40px;
+      background: var(--surface);
+      padding: 34px 38px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(15, 39, 68, 0.05);
+      box-shadow: var(--shadow);
       animation: fadeIn 0.25s ease;
     }
     .tab-section.active { display: block; }
@@ -148,42 +227,42 @@
     }
 
     h2 {
-      color: var(--navy);
+      color: var(--primary);
       font-size: 1.65em;
-      border-bottom: 2px solid var(--navy);
+      border-bottom: 2px solid var(--primary);
       padding-bottom: 8px;
       margin-bottom: 20px;
     }
     h3 {
-      color: var(--slate);
+      color: var(--secondary);
       font-size: 1.18em;
       margin: 22px 0 8px;
     }
     p { margin-bottom: 14px; color: var(--text); }
     ul { margin: 8px 0 16px 22px; }
     li { margin-bottom: 8px; }
-    a { color: var(--slate); text-decoration: none; font-weight: 600; }
+    a { color: var(--secondary); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
 
-    /* METRICS STRIP */
+    /* METRICS */
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 16px;
       margin: 22px 0 28px;
     }
     .metric-box {
-      background: #f8fafc;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
+      border-left: 4px solid var(--accent);
       padding: 14px 16px;
       border-radius: 4px;
     }
     .metric-box .val {
       font-family: Georgia, serif;
-      font-size: 1.35em;
+      font-size: 1.3em;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--primary);
     }
     .metric-box .lbl {
       font-size: 0.84em;
@@ -191,11 +270,11 @@
       margin-top: 2px;
     }
 
-    /* RESEARCH CARDS */
+    /* CARDS */
     .research-card {
-      background: #fbfcfe;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--slate);
+      border-top: 3px solid var(--secondary);
       border-radius: 5px;
       padding: 22px 24px;
       margin-bottom: 22px;
@@ -207,7 +286,6 @@
       margin-bottom: 12px;
     }
 
-    /* SKILLS GRID */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -215,29 +293,62 @@
       margin-top: 12px;
     }
     .skill-card {
-      background: #f8fafc;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 5px;
       padding: 16px 18px;
     }
     .skill-card h4 {
       font-family: Georgia, serif;
-      color: var(--navy);
+      color: var(--primary);
       font-size: 1em;
       margin-bottom: 8px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 5px;
     }
 
-    /* FULL-PHOTO GALLERY */
+    /* INTERACTIVE FIGURES GRID */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+    .figure-card h4 {
+      font-family: Georgia, serif;
+      font-size: 0.96em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .figure-card canvas, .figure-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .fig-caption {
+      font-size: 0.82em;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    /* GALLERY */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 22px;
       margin-top: 18px;
     }
     .gallery-card {
-      background: #f8fafc;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 6px;
       overflow: hidden;
@@ -246,14 +357,14 @@
     }
     .gallery-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(15,39,68,0.12);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
     }
     .gallery-card img {
       width: 100%;
-      height: 240px;
+      height: 235px;
       object-fit: cover;
       display: block;
-      background-color: #dce3ec;
+      background-color: #cbd5e1;
     }
     .gallery-card.contain-photo img {
       object-fit: contain;
@@ -264,9 +375,9 @@
       font-size: 0.92em;
       color: var(--text);
     }
-    .gallery-caption strong { color: var(--navy); }
+    .gallery-caption strong { color: var(--primary); }
 
-    /* FULLSCREEN LIGHTBOX */
+    /* LIGHTBOX */
     .lightbox {
       display: none;
       position: fixed;
@@ -299,24 +410,23 @@
       color: #fff;
       font-size: 2.2em;
       cursor: pointer;
-      user-select: none;
     }
 
-    /* FOOTER */
     footer {
       text-align: center;
-      padding: 26px 20px;
+      padding: 24px 20px;
       color: var(--muted);
       font-size: 0.88em;
       border-top: 1px solid var(--border);
       margin-top: 30px;
-      background: #fff;
+      background: var(--surface);
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .hero-inner { flex-direction: column; text-align: center; }
-      .hero-links { justify-content: center; }
-      .tab-section { padding: 24px 20px; }
+      .hero-actions { justify-content: center; }
+      .nav-inner { justify-content: center; }
+      .tab-section { padding: 24px 18px; }
       .hero-text h1 { font-size: 2em; }
     }
   </style>
@@ -333,24 +443,32 @@
         <div class="hero-tags">
           First-Principles DFT &bull; Topological Quantum Materials &bull; Spin–Orbit Coupling &bull; OER Electrocatalysis
         </div>
-        <div class="hero-links">
-          <a href="mailto:yadavkappil@gmail.com">Email</a>
-          <a href="https://orcid.org/0009-0000-2209-4333" target="_blank">ORCID</a>
-          <a href="https://www.linkedin.com/in/kapil-yadav-71a1b0191" target="_blank">LinkedIn</a>
-          <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank">ResearchGate</a>
+        <div class="hero-actions">
+          <a href="Kapil_Yadav_CV.pdf" download class="btn-cv">&#8681; Download CV (PDF)</a>
+          <a href="mailto:yadavkappil@gmail.com" class="btn-link">Email</a>
+          <a href="https://orcid.org/0009-0000-2209-4333" target="_blank" class="btn-link">ORCID</a>
+          <a href="https://www.linkedin.com/in/kapil-yadav-71a1b0191" target="_blank" class="btn-link">LinkedIn</a>
+          <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank" class="btn-link">ResearchGate</a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- NAVIGATION -->
+  <!-- STICKY NAVIGATION WITH THEME SWITCHER -->
   <nav>
     <div class="nav-inner">
-      <button class="active" onclick="openTab('about', this)">About</button>
-      <button onclick="openTab('research', this)">Research</button>
-      <button onclick="openTab('gallery', this)">Gallery</button>
-      <button onclick="openTab('publications', this)">Publications</button>
-      <button onclick="openTab('contact', this)">Contact</button>
+      <div class="nav-tabs">
+        <button class="active" onclick="openTab('about', this)">About</button>
+        <button onclick="openTab('research', this)">Research</button>
+        <button onclick="openTab('gallery', this)">Gallery</button>
+        <button onclick="openTab('publications', this)">Publications</button>
+        <button onclick="openTab('contact', this)">Contact</button>
+      </div>
+      <div class="theme-switcher">
+        <button class="theme-btn active" onclick="setTheme('navy', this)">Navy</button>
+        <button class="theme-btn" onclick="setTheme('grey', this)">Grey</button>
+        <button class="theme-btn" onclick="setTheme('dark', this)">Dark</button>
+      </div>
     </div>
   </nav>
 
@@ -363,24 +481,23 @@
       <p>
         I am a computational materials science researcher pursuing a <strong>Joint M.Tech–Ph.D. program</strong>
         at the <strong>Materials Science Centre, Indian Institute of Technology (IIT) Kharagpur</strong>.
-        My research focuses on first-principles Density Functional Theory (DFT) investigations of chiral topological semimetals,
-        non-collinear spin–orbit coupling (SOC), magnetic-impurity-driven time-reversal symmetry breaking, and
-        spin-dependent oxygen evolution reaction (OER) electrocatalysis.
+        My work combines first-principles Density Functional Theory (DFT), non-collinear spin–orbit coupling (SOC),
+        magnetic-impurity-induced time-reversal symmetry breaking, and spin-dependent oxygen evolution reaction (OER) electrocatalysis.
       </p>
       <p>
-        Using high-performance computing (HPC) clusters, I combine electronic-structure codes
-        (<strong>VASP, Wannier90, Quantum ESPRESSO, SIESTA</strong>) with automated <strong>Python and Bash pipelines</strong>
-        to extract reciprocal-space spin textures, non-collinear magnetization projections, and reaction free-energy landscapes.
+        Using SLURM-managed HPC clusters, I run large-scale electronic-structure calculations with
+        <strong>VASP (<code>vasp_ncl</code>/SOC), Wannier90, Quantum ESPRESSO, and SIESTA</strong> alongside automated
+        <strong>Python and Bash workflows</strong> for 2D reciprocal-space spin textures, magnetization PDOS, and CHE free-energy profiles.
       </p>
 
       <div class="metrics">
         <div class="metric-box">
           <div class="val">1.17 &rarr; 1.00 V</div>
-          <div class="lbl">SOC-driven OER overpotential reduction in RhBiS</div>
+          <div class="lbl">SOC-driven OER overpotential reduction (RhBiS)</div>
         </div>
         <div class="metric-box">
           <div class="val">8.73 &mu;<sub>B</sub></div>
-          <div class="lbl">Peak induced magnetic moment (1Fe–1Pb–1Se)</div>
+          <div class="lbl">Peak magnetic moment (1Fe–1Pb–1Se on RhBiS)</div>
         </div>
         <div class="metric-box">
           <div class="val">Phys. Rev. Fluids</div>
@@ -394,7 +511,7 @@
 
       <h3>Education</h3>
       <ul>
-        <li><strong>Joint M.Tech–Ph.D. in Materials Science and Engineering</strong> — Indian Institute of Technology Kharagpur (Expected May 2027)</li>
+        <li><strong>Joint M.Tech–Ph.D. in Materials Science and Engineering</strong> — IIT Kharagpur (Expected May 2027)</li>
         <li><strong>M.Sc. in Physics (Electronics)</strong> — Dr. Ram Manohar Lohia Avadh University, Ayodhya (2021)</li>
         <li><strong>B.Sc. in Physics, Chemistry &amp; Mathematics</strong> — VBS Purvanchal University, Jaunpur (2015)</li>
       </ul>
@@ -403,11 +520,11 @@
       <div class="skills-grid">
         <div class="skill-card">
           <h4>First-Principles &amp; Simulation</h4>
-          <p style="margin:0; font-size:0.93em;">VASP (collinear, non-collinear <code>vasp_ncl</code>, SOC), Wannier90, Quantum ESPRESSO, SIESTA, Classical MD</p>
+          <p style="margin:0; font-size:0.93em;">VASP (collinear, <code>vasp_ncl</code>, SOC), Wannier90, Quantum ESPRESSO, SIESTA, Classical MD</p>
         </div>
         <div class="skill-card">
           <h4>Programming &amp; HPC</h4>
-          <p style="margin:0; font-size:0.93em;">Python (NumPy, Pandas, Matplotlib), FORTRAN, Bash scripting, MPI/OpenMP, Linux, SLURM job management</p>
+          <p style="margin:0; font-size:0.93em;">Python (NumPy, Pandas, Matplotlib), FORTRAN, Bash scripting, MPI/OpenMP, Linux, SLURM</p>
         </div>
         <div class="skill-card">
           <h4>Analysis &amp; Visualization</h4>
@@ -418,7 +535,7 @@
 
     <!-- RESEARCH -->
     <section id="research" class="tab-section">
-      <h2>Research Projects</h2>
+      <h2>Research Projects &amp; Quantitative Highlights</h2>
 
       <div class="research-card">
         <h3 style="margin-top:0;">1. Topological Quantum Control in Chiral RhBiS for OER Electrocatalysis</h3>
@@ -427,13 +544,33 @@
         </div>
         <ul>
           <li><strong>Theoretical Framework:</strong> Investigating Weyl/Dirac crossings, Berry curvature, and spin polarization in surface-doped chiral RhBiS for spin-dependent OER electrocatalysis, motivated by magnetic-impurity-induced time-reversal symmetry breaking and ferromagnetic RKKY coupling on topological surfaces.</li>
-          <li><strong>Magnetism &amp; Spin Textures:</strong> Quantified unit-cell magnetic moments of 0.036 &mu;<sub>B</sub> (pristine), 8.73 &mu;<sub>B</sub> (1Fe–1Pb–1Se), 7.61 &mu;<sub>B</sub> (2Fe–2Pb), and 0.26 &mu;<sub>B</sub> (2Fe–2Pb–2Se) on RhBiS, alongside Fermi-level DOS of 27, 32, 19, and 47 states/eV. Evaluated Fe-projected non-collinear magnetization (M<sub>x</sub>, M<sub>y</sub>, M<sub>z</sub>) and constructed 2D k<sub>y</sub>–k<sub>z</sub> spin-texture maps (bands 847–851) using Python.</li>
-          <li><strong>Surface Stability &amp; OER Thermodynamics:</strong> Established the (111) orientation as thermodynamically most stable (~4% lower surface energy with SOC). Via CHE modeling with ZPE and entropic corrections, SOC lowered the potential-determining O<sub>2</sub> desorption barrier from 2.40 eV to 2.23 eV (&eta;: 1.17 V &rarr; 1.00 V).</li>
-          <li><strong>Ongoing Work:</strong> Momentum-resolved Berry curvature/phase calculations, full OH*/O*/OOH* adsorption profiles, and screening isostructural analogues (NiSbS, PdBiSe).</li>
+          <li><strong>Magnetism &amp; Spin Textures:</strong> Quantified unit-cell magnetic moments (0.036 &mu;<sub>B</sub> pristine; 8.73 &mu;<sub>B</sub> 1Fe–1Pb–1Se; 7.61 &mu;<sub>B</sub> 2Fe–2Pb; 0.26 &mu;<sub>B</sub> 2Fe–2Pb–2Se) and Fermi-level DOS (27, 32, 19, and 47 states/eV), with automated Python 2D k<sub>y</sub>–k<sub>z</sub> spin-texture mapping (bands 847–851).</li>
+          <li><strong>OER Thermodynamics:</strong> Established the (111) facet as most stable (~4% lower surface energy with SOC). Via CHE modeling with ZPE/entropy corrections, SOC reduced the rate-limiting O<sub>2</sub> desorption barrier from 2.40 eV to 2.23 eV (&eta;: 1.17 V &rarr; 1.00 V).</li>
         </ul>
       </div>
 
-      <div class="research-card">
+      <!-- INTERACTIVE SCIENTIFIC FIGURES -->
+      <div class="figures-grid">
+        <div class="figure-card">
+          <h4>Induced Magnetic Moments &amp; E<sub>F</sub> DOS</h4>
+          <canvas id="magDosChart" width="380" height="230"></canvas>
+          <p class="fig-caption">Comparison of total magnetic moment (&mu;<sub>B</sub>) and Fermi-level DOS (states/eV) across pristine and co-doped RhBiS slabs.</p>
+        </div>
+
+        <div class="figure-card">
+          <h4>O<sub>2</sub> Desorption Free-Energy Barrier</h4>
+          <canvas id="oerChart" width="380" height="230"></canvas>
+          <p class="fig-caption">CHE model showing SOC lowers the potential-determining step from 2.40 eV to 2.23 eV (&Delta;&eta; = 0.17 V).</p>
+        </div>
+
+        <div class="figure-card">
+          <h4>2D k<sub>y</sub>–k<sub>z</sub> Spin Texture (Schematic)</h4>
+          <canvas id="spinCanvas" width="380" height="230"></canvas>
+          <p class="fig-caption">Reciprocal-space in-plane spin-vector field representation corresponding to bands 847–851.</p>
+        </div>
+      </div>
+
+      <div class="research-card" style="margin-top:24px;">
         <h3 style="margin-top:0;">2. Morphology-Dependent Surface Reactivity of BaMnO<sub>3</sub> and Ba<sub>6</sub>Mn<sub>24</sub>O<sub>48</sub></h3>
         <div class="research-meta">
           Materials Science Centre, IIT Kharagpur &nbsp;|&nbsp; Completed Computational Surface Science Study
@@ -448,7 +585,7 @@
     <!-- GALLERY -->
     <section id="gallery" class="tab-section">
       <h2>Gallery</h2>
-      <p>Click any image to view it full-screen.</p>
+      <p>Click any photo to view it full-screen.</p>
       <div class="gallery-grid">
         <div class="gallery-card" onclick="openLightbox('IIT_Kharagpur_Main_Building.jpg', 'Indian Institute of Technology Kharagpur — Main Building')">
           <img src="IIT_Kharagpur_Main_Building.jpg" alt="IIT Kharagpur Main Building">
@@ -493,4 +630,182 @@
         <li><strong>Affiliation:</strong> Materials Science Centre, IIT Kharagpur, West Bengal 721302, India</li>
         <li><strong>ORCID:</strong> <a href="https://orcid.org/0009-0000-2209-4333" target="_blank">0009-0000-2209-4333</a></li>
         <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/kapil-yadav-71a1b0191" target="_blank">linkedin.com/in/kapil-yadav-71a1b0191</a></li>
-        <li><strong>ResearchGate:</strong> <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank">researchgate.net/profile/Kapil
+        <li><strong>ResearchGate:</strong> <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank">researchgate.net/profile/Kapil-Yadav-24</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <footer>
+    &copy; 2026 Kapil Yadav &bull; Materials Science Centre, IIT Kharagpur
+  </footer>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'research') drawAllCharts();
+    }
+
+    function setTheme(theme, btn) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      drawAllCharts();
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function drawMagDosChart() {
+      const c = document.getElementById('magDosChart');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const textCol = getCssVar('--text');
+      const primary = getCssVar('--secondary');
+      const accent = getCssVar('--accent');
+
+      const labels = ['Pristine', '1Fe-1Pb-1Se', '2Fe-2Pb', '2Fe-2Pb-2Se'];
+      const mag = [0.036, 8.73, 7.61, 0.26];
+      const dos = [27, 32, 19, 47];
+
+      const baseY = 185, chartH = 140;
+      ctx.strokeStyle = getCssVar('--border');
+      ctx.beginPath(); ctx.moveTo(35, baseY); ctx.lineTo(360, baseY); ctx.stroke();
+
+      labels.forEach((lbl, i) => {
+        const x = 55 + i * 78;
+        const mh = (mag[i] / 10) * chartH;
+        const dh = (dos[i] / 55) * chartH;
+
+        ctx.fillStyle = accent;
+        ctx.fillRect(x, baseY - mh, 20, mh);
+        ctx.fillStyle = primary;
+        ctx.fillRect(x + 24, baseY - dh, 20, dh);
+
+        ctx.fillStyle = textCol;
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lbl, x + 22, baseY + 14);
+        ctx.fillText(mag[i].toFixed(2), x + 10, baseY - mh - 4);
+        ctx.fillText(dos[i], x + 34, baseY - dh - 4);
+      });
+
+      ctx.fillStyle = accent; ctx.fillRect(100, 12, 10, 10);
+      ctx.fillStyle = textCol; ctx.textAlign = 'left'; ctx.fillText('Mag. (μB)', 114, 21);
+      ctx.fillStyle = primary; ctx.fillRect(195, 12, 10, 10);
+      ctx.fillStyle = textCol; ctx.fillText('DOS (states/eV)', 209, 21);
+    }
+
+    function drawOerChart() {
+      const c = document.getElementById('oerChart');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const textCol = getCssVar('--text');
+      const primary = getCssVar('--secondary');
+      const accent = getCssVar('--accent');
+
+      const baseY = 185, chartH = 135;
+      ctx.strokeStyle = getCssVar('--border');
+      ctx.beginPath(); ctx.moveTo(40, baseY); ctx.lineTo(350, baseY); ctx.stroke();
+
+      const bars = [
+        { label: 'No SOC', val: 2.40, col: primary, x: 95 },
+        { label: 'With SOC', val: 2.23, col: accent, x: 225 }
+      ];
+      bars.forEach(b => {
+        const h = (b.val / 2.8) * chartH;
+        ctx.fillStyle = b.col;
+        ctx.fillRect(b.x, baseY - h, 65, h);
+        ctx.fillStyle = textCol;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.val.toFixed(2) + ' eV', b.x + 32, baseY - h - 7);
+        ctx.font = '11px sans-serif';
+        ctx.fillText(b.label, b.x + 32, baseY + 16);
+      });
+
+      ctx.fillStyle = textCol;
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Δη Reduction: 1.17 V → 1.00 V (0.17 V)', 195, 22);
+    }
+
+    function drawSpinTexture() {
+      const c = document.getElementById('spinCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const cx = c.width / 2, cy = c.height / 2;
+      const accent = getCssVar('--accent');
+      const secondary = getCssVar('--secondary');
+
+      ctx.strokeStyle = getCssVar('--border');
+      ctx.beginPath();
+      ctx.arc(cx, cy, 78, 0, Math.PI * 2);
+      ctx.stroke();
+
+      for (let gx = -3; gx <= 3; gx++) {
+        for (let gy = -2; gy <= 2; gy++) {
+          const x = cx + gx * 42;
+          const y = cy + gy * 34;
+          const dx = x - cx, dy = y - cy;
+          const r = Math.hypot(dx, dy) || 1;
+          const vx = (-dy / r) * 12;
+          const vy = (dx / r) * 12;
+
+          ctx.strokeStyle = (gx + gy) % 2 === 0 ? accent : secondary;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x - vx * 0.5, y - vy * 0.5);
+          ctx.lineTo(x + vx * 0.7, y + vy * 0.7);
+          ctx.stroke();
+
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.beginPath();
+          ctx.arc(x + vx * 0.7, y + vy * 0.7, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.fillStyle = getCssVar('--text');
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ky', cx, c.height - 8);
+      ctx.fillText('kz', 16, cy + 4);
+    }
+
+    function drawAllCharts() {
+      drawMagDosChart();
+      drawOerChart();
+      drawSpinTexture();
+    }
+
+    window.addEventListener('DOMContentLoaded', drawAllCharts);
+  </script>
+
+</body>
+</html>

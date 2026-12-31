@@ -7,7 +7,46 @@
 <meta name="google-site-verification" content="PRhsmvVmEfSfpNBpQYPy0W72XYpq_eO28dSvDbpPXjE" />
 <meta name="theme-color" content="#06172b">
 <title>Kapil Yadav | Research Portfolio</title>
-<style>
+<style>/* 5-DAY LOW-MEMORY CSS FIREWORKS & BADGE */
+.hero:after{z-index:2}
+.hero-inner{z-index:3}
+.ny-badge,.ny-fw{display:none}
+.ny-active .ny-badge{display:inline-flex}
+.ny-active .ny-fw{display:block}
+.ny-badge{
+  align-items:center;gap:7px;margin-bottom:12px;padding:5px 14px;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,215,102,.18),rgba(37,201,237,.16),rgba(255,215,102,.18));
+  background-size:200% 100%;
+  border:1px solid rgba(255,220,120,.55);
+  color:#ffe9a3;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  animation:nyShimmer 4s linear infinite, nyFloat 3s ease-in-out infinite;
+}
+.ny-fw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.ny-fw span{
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  opacity:0;will-change:transform,opacity;
+  animation:nyBurst 4.5s ease-out infinite;
+}
+.ny-fw span:nth-child(1){
+  left:74%;top:28%;
+  box-shadow:0 -28px 0 #ffe28a,20px -20px 0 #25c9ed,28px 0 0 #ffd166,20px 20px 0 #ff9f68,0 28px 0 #ffe28a,-20px 20px 0 #77dff4,-28px 0 0 #ffd166,-20px -20px 0 #fff,0 -14px 0 #fff,14px -10px 0 #ffe28a,14px 10px 0 #25c9ed,-14px 10px 0 #ff9f68,-14px -10px 0 #ffe28a;
+  animation-delay:0s;
+}
+.ny-fw span:nth-child(2){
+  left:86%;top:54%;
+  box-shadow:0 -22px 0 #25c9ed,16px -16px 0 #ffe28a,22px 0 0 #77dff4,16px 16px 0 #fff,0 22px 0 #25c9ed,-16px 16px 0 #ffd166,-22px 0 0 #ff9f68,-16px -16px 0 #77dff4;
+  animation-delay:1.5s;
+}
+.ny-fw span:nth-child(3){
+  left:58%;top:22%;
+  box-shadow:0 -24px 0 #ff9f68,17px -17px 0 #ffe28a,24px 0 0 #fff,17px 17px 0 #25c9ed,0 24px 0 #ffd166,-17px 17px 0 #ff9f68,-24px 0 0 #77dff4,-17px -17px 0 #ffe28a;
+  animation-delay:3s;
+}
+@keyframes nyBurst{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{transform:scale(1.65);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+@keyframes nyShimmer{0%{background-position:0% 50%;box-shadow:0 0 8px rgba(255,215,102,.2)}50%{background-position:100% 50%;box-shadow:0 0 18px rgba(37,201,237,.35)}100%{background-position:0% 50%;box-shadow:0 0 8px rgba(255,215,102,.2)}}
+@keyframes nyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.ny-badge,.ny-fw span{animation:none!important}}
 :root {
   --navy:#06172b; --blue:#102e50; --cyan:#25c9ed; --teal:#087e83;
   --ink:#172b3c; --muted:#687887; --line:#e0e7ec; --paper:#f5f7f9;
@@ -154,6 +193,17 @@ footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size
 <body>
 
 <header class="hero" id="top">
+ <div class="ny-fw" aria-hidden="true"><span></span><span></span><span></span></div>
+ <div class="hero-inner shell">
+  <div class="hero-copy">
+   <div class="ny-badge">✨ Happy New Year 2027</div>
+   <p class="kicker">Computational Materials Science · IIT Kharagpur</p>
+   <h1>Advancing Computational Materials Research.</h1>
+   <p>First-principles modelling and scientific computing for quantum materials, spin-dependent phenomena and catalytic surfaces.</p>
+   <a class="hero-btn" href="#research" data-tab="research">Explore my research&nbsp; ↗</a>
+  </div>
+ </div>
+</header>
  <div class="hero-inner shell">
   <div class="hero-copy">
    <p class="kicker">Computational Materials Science · IIT Kharagpur</p>
@@ -398,6 +448,15 @@ function openLightbox(src, caption) {
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
+<script>
+(() => {
+  const now = new Date();
+  const start = new Date('2026-12-31T00:00:00+05:30');
+  const end   = new Date('2027-01-05T23:59:59+05:30');
+  if (now >= start && now <= end) {
+    document.querySelector('.hero')?.classList.add('ny-active');
+  }
+})();
 </script>
 </body>
 </html>

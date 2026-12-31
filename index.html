@@ -8,46 +8,94 @@
 <meta name="theme-color" content="#06172b">
 <title>Kapil Yadav | Research Portfolio</title>
 <style>/*
-  5-DAY LOW-MEMORY CSS FIREWORKS & BADGE */
-.hero:after{z-index:2}
-.hero-inner{z-index:3}
-.ny-badge,.ny-fw{display:none}
-.ny-active .ny-badge{display:inline-flex}
-.ny-active .ny-fw{display:block}
-.ny-badge{
-  align-items:center;gap:7px;margin-bottom:12px;padding:5px 14px;
-  border-radius:999px;
-  background:linear-gradient(90deg,rgba(255,215,102,.18),rgba(37,201,237,.16),rgba(255,215,102,.18));
-  background-size:200% 100%;
-  border:1px solid rgba(255,220,120,.55);
-  color:#ffe9a3;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  animation:nyShimmer 4s linear infinite, nyFloat 3s ease-in-out infinite;
+/* 5-DAY BIG RIGHT-SIDE VIDEO-STYLE NEW YEAR 2027 SHOWCASE */
+.hero:after{z-index:2 !important}
+.hero-inner{z-index:3 !important}
+.ny-stage{display:none}
+.ny-active .ny-stage{display:flex}
+
+.ny-stage{
+  position:absolute;right:4%;top:0;bottom:22px;width:44%;max-width:480px;
+  z-index:1;pointer-events:none;
+  align-items:center;justify-content:center;flex-direction:column;
+  overflow:hidden;
 }
-.ny-fw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+/* Big cinematic 2027 title */
+.ny-stage-text{
+  position:relative;z-index:2;text-align:center;line-height:1;
+  animation:nyStageIn 1.4s ease-out both;
+}
+.ny-stage-text .ny-sub{
+  display:block;font-size:clamp(.78rem,1.2vw,1rem);font-weight:800;
+  letter-spacing:.28em;text-transform:uppercase;color:#77dff4;
+  margin-bottom:6px;text-shadow:0 0 12px rgba(37,201,237,.6);
+}
+.ny-stage-text .ny-year{
+  display:block;font-size:clamp(3.6rem,7vw,5.8rem);font-weight:900;
+  letter-spacing:-.02em;
+  background:linear-gradient(120deg,#ffe28a 15%,#fff 45%,#25c9ed 75%,#ffe28a 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,215,102,.35));
+  animation:nyShine 3.8s linear infinite, nyPulseBig 3s ease-in-out infinite alternate;
+}
+
+/* Large sweeping cinematic fireworks behind 2027 */
+.ny-fw{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ny-fw span{
-  position:absolute;width:4px;height:4px;border-radius:50%;
+  position:absolute;width:5px;height:5px;border-radius:50%;
   opacity:0;will-change:transform,opacity;
-  animation:nyBurst 4.5s ease-out infinite;
+  animation:nyBurstBig 4s cubic-bezier(.1,.8,.2,1) infinite;
 }
 .ny-fw span:nth-child(1){
-  left:74%;top:28%;
-  box-shadow:0 -28px 0 #ffe28a,20px -20px 0 #25c9ed,28px 0 0 #ffd166,20px 20px 0 #ff9f68,0 28px 0 #ffe28a,-20px 20px 0 #77dff4,-28px 0 0 #ffd166,-20px -20px 0 #fff,0 -14px 0 #fff,14px -10px 0 #ffe28a,14px 10px 0 #25c9ed,-14px 10px 0 #ff9f68,-14px -10px 0 #ffe28a;
+  left:24%;top:32%;
+  box-shadow:
+    0 -42px 0 #ffe28a,30px -30px 0 #25c9ed,42px 0 0 #ffd166,30px 30px 0 #ff9f68,
+    0 42px 0 #ffe28a,-30px 30px 0 #77dff4,-42px 0 0 #ffd166,-30px -30px 0 #fff,
+    0 -22px 0 #fff,20px -15px 0 #ffe28a,20px 15px 0 #25c9ed,-20px 15px 0 #ff9f68,-20px -15px 0 #ffe28a;
   animation-delay:0s;
 }
 .ny-fw span:nth-child(2){
-  left:86%;top:54%;
-  box-shadow:0 -22px 0 #25c9ed,16px -16px 0 #ffe28a,22px 0 0 #77dff4,16px 16px 0 #fff,0 22px 0 #25c9ed,-16px 16px 0 #ffd166,-22px 0 0 #ff9f68,-16px -16px 0 #77dff4;
-  animation-delay:1.5s;
+  left:76%;top:38%;
+  box-shadow:
+    0 -38px 0 #25c9ed,27px -27px 0 #ffe28a,38px 0 0 #77dff4,27px 27px 0 #fff,
+    0 38px 0 #25c9ed,-27px 27px 0 #ffd166,-38px 0 0 #ff9f68,-27px -27px 0 #77dff4;
+  animation-delay:1.3s;
 }
 .ny-fw span:nth-child(3){
-  left:58%;top:22%;
-  box-shadow:0 -24px 0 #ff9f68,17px -17px 0 #ffe28a,24px 0 0 #fff,17px 17px 0 #25c9ed,0 24px 0 #ffd166,-17px 17px 0 #ff9f68,-24px 0 0 #77dff4,-17px -17px 0 #ffe28a;
-  animation-delay:3s;
+  left:50%;top:62%;
+  box-shadow:
+    0 -36px 0 #ff9f68,26px -26px 0 #ffe28a,36px 0 0 #fff,26px 26px 0 #25c9ed,
+    0 36px 0 #ffd166,-26px 26px 0 #ff9f68,-36px 0 0 #77dff4,-26px -26px 0 #ffe28a;
+  animation-delay:2.6s;
 }
-@keyframes nyBurst{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{transform:scale(1.65);opacity:.9}100%{transform:scale(2.1);opacity:0}}
-@keyframes nyShimmer{0%{background-position:0% 50%;box-shadow:0 0 8px rgba(255,215,102,.2)}50%{background-position:100% 50%;box-shadow:0 0 18px rgba(37,201,237,.35)}100%{background-position:0% 50%;box-shadow:0 0 8px rgba(255,215,102,.2)}}
-@keyframes nyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.ny-badge,.ny-fw span{animation:none!important}}
+
+@keyframes nyBurstBig{
+  0%{transform:scale(.12);opacity:0}
+  18%{opacity:1}
+  72%{transform:scale(1.85);opacity:.92}
+  100%{transform:scale(2.4);opacity:0}
+}
+@keyframes nyShine{
+  0%{background-position:0% 50%}
+  100%{background-position:220% 50%}
+}
+@keyframes nyPulseBig{
+  from{transform:scale(.98)}
+  to{transform:scale(1.03)}
+}
+@keyframes nyStageIn{
+  from{opacity:0;transform:translateY(14px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+/* Hide big right-side stage on very small mobile screens so text stays clean */
+@media (max-width:760px){
+  .ny-active .ny-stage{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ny-stage-text,.ny-stage-text .ny-year,.ny-fw span{animation:none!important}
+}
+
 :root {
   --navy:#06172b; --blue:#102e50; --cyan:#25c9ed; --teal:#087e83;
   --ink:#172b3c; --muted:#687887; --line:#e0e7ec; --paper:#f5f7f9;
@@ -194,12 +242,16 @@ footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size
 </style>
 </head>
 <body>
-
 <header class="hero" id="top">
- <div class="ny-fw" aria-hidden="true"><span></span><span></span><span></span></div>
+ <div class="ny-stage" aria-hidden="true">
+  <div class="ny-fw"><span></span><span></span><span></span></div>
+  <div class="ny-stage-text">
+   <span class="ny-sub">Happy New Year</span>
+   <span class="ny-year">2027</span>
+  </div>
+ </div>
  <div class="hero-inner shell">
   <div class="hero-copy">
-   <div class="ny-badge">✨ Happy New Year 2027</div>
    <p class="kicker">Computational Materials Science · IIT Kharagpur</p>
    <h1>Advancing Computational Materials Research.</h1>
    <p>First-principles modelling and scientific computing for quantum materials, spin-dependent phenomena and catalytic surfaces.</p>

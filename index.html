@@ -7,7 +7,8 @@
 <meta name="google-site-verification" content="PRhsmvVmEfSfpNBpQYPy0W72XYpq_eO28dSvDbpPXjE" />
 <meta name="theme-color" content="#06172b">
 <title>Kapil Yadav | Research Portfolio</title>
-<style>/* 5-DAY LOW-MEMORY CSS FIREWORKS & BADGE */
+<style>/*
+  5-DAY LOW-MEMORY CSS FIREWORKS & BADGE */
 .hero:after{z-index:2}
 .hero-inner{z-index:3}
 .ny-badge,.ny-fw{display:none}
@@ -57,7 +58,9 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.65}
 a{color:var(--teal);text-underline-offset:3px}
 .shell{width:min(var(--max),calc(100% - 44px));margin:auto}
-
+.hero:after{z-index:2 !important}
+.hero-inner{z-index:3 !important}
+  
 /* HERO */
 .hero{
   position:relative;isolation:isolate;min-height:280px;overflow:hidden;color:#fff;
@@ -197,15 +200,6 @@ footer{padding:22px;text-align:center;background:#06172b;color:#a9bbc9;font-size
  <div class="hero-inner shell">
   <div class="hero-copy">
    <div class="ny-badge">✨ Happy New Year 2027</div>
-   <p class="kicker">Computational Materials Science · IIT Kharagpur</p>
-   <h1>Advancing Computational Materials Research.</h1>
-   <p>First-principles modelling and scientific computing for quantum materials, spin-dependent phenomena and catalytic surfaces.</p>
-   <a class="hero-btn" href="#research" data-tab="research">Explore my research&nbsp; ↗</a>
-  </div>
- </div>
-</header>
- <div class="hero-inner shell">
-  <div class="hero-copy">
    <p class="kicker">Computational Materials Science · IIT Kharagpur</p>
    <h1>Advancing Computational Materials Research.</h1>
    <p>First-principles modelling and scientific computing for quantum materials, spin-dependent phenomena and catalytic surfaces.</p>
@@ -448,7 +442,7 @@ function openLightbox(src, caption) {
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
-<script>
+
 (() => {
   const now = new Date();
   const start = new Date('2026-12-31T00:00:00+05:30');

@@ -145,38 +145,24 @@ a{color:var(--teal);text-underline-offset:3px}
 .hero-inner{z-index:3 !important}
   
 /* HERO */
+/* HERO */
 .hero{
-  position:relative;isolation:isolate;min-height:280px;overflow:hidden;color:#fff;
+  position:relative;isolation:isolate;min-height:380px;overflow:hidden;color:#fff;
   background:
-    radial-gradient(ellipse at 5% 48%,rgba(0,193,255,.34),transparent 27%),
-    radial-gradient(ellipse at 96% 50%,rgba(0,155,255,.3),transparent 27%),
-    linear-gradient(100deg,#031426 0%,#06172b 50%,#031426 100%);
-}
-.hero:before{
- content:"";position:absolute;inset:-25px;z-index:-1;opacity:.7;
- background:
-  repeating-linear-gradient(115deg,transparent 0 17px,rgba(0,190,255,.10) 18px,transparent 20px 38px),
-  repeating-linear-gradient(65deg,transparent 0 29px,rgba(42,190,255,.09) 30px,transparent 32px 57px),
-  radial-gradient(circle at 7% 20%,#65eaff 0 1px,transparent 3px),
-  radial-gradient(circle at 13% 70%,#25c9ed 0 2px,transparent 4px),
-  radial-gradient(circle at 24% 35%,#1ca6f5 0 1px,transparent 3px),
-  radial-gradient(circle at 83% 28%,#65eaff 0 2px,transparent 4px),
-  radial-gradient(circle at 92% 72%,#25c9ed 0 1px,transparent 3px);
- background-size:100% 100%,100% 100%,90px 80px,120px 100px,140px 110px,100px 90px,130px 110px;
- filter:drop-shadow(0 0 7px #16bde8);
+    linear-gradient(90deg, #071426 0%, #071426 28%, rgba(7,20,38,0.65) 55%, rgba(7,20,38,0.18) 100%),
+    url("Neon Quantum Crystal Lattice.png") right center / cover no-repeat;
 }
 .hero:after{
  content:"";position:absolute;z-index:0;left:-8%;bottom:-74px;width:116%;height:118px;
  background:var(--paper);border-radius:50% 50% 0 0 / 45% 45% 0 0;
 }
-.hero-inner{position:relative;z-index:1;min-height:280px;display:flex;align-items:center}
+.hero-inner{position:relative;z-index:1;min-height:380px;display:flex;align-items:center}
 .hero-copy{width:min(760px,78%);padding:34px 0 68px 4%}
 .kicker{margin:0 0 10px;color:#77dff4;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;max-width:none}
 h1{font-size:clamp(1.65rem,3.1vw,2.45rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px;font-weight:800}
 .hero-copy p:not(.kicker){max-width:520px;color:#e0eaf3;font-size:.96rem;line-height:1.45;margin:0 0 18px}
 .hero-btn{display:inline-block;background:#1647a8;color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:9px 14px;border-radius:3px;box-shadow:0 5px 16px #001c5070;cursor:pointer;border:none}
 .hero-btn:hover{background:#2160cf}
-
 /* STICKY NAVIGATION */
 .portfolio-nav{position:sticky;top:0;z-index:30;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .portfolio-nav .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px}

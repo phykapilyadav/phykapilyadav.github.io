@@ -144,21 +144,35 @@ a{color:var(--teal);text-underline-offset:3px}
 .hero:after{z-index:2 !important}
 .hero-inner{z-index:3 !important}
   
-/* HERO */
+/* HERO — Neutral black fade on left only, pure B&W image on right */
 .hero{
   position:relative;isolation:isolate;min-height:380px;overflow:hidden;color:#fff;
-  background: #000 url("Neon Quantum Crystal Lattice.png") right center / cover no-repeat;
-}
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0) 100%),
+    url("Neon Quantum Crystal Lattice.png") right center / cover no-repeat;
 }
 .hero:after{
- content:"";position:absolute;z-index:0;left:-8%;bottom:-74px;width:116%;height:118px;
- background:var(--paper);border-radius:50% 50% 0 0 / 45% 45% 0 0;
+  content:"";position:absolute;z-index:0;left:-8%;bottom:-74px;width:116%;height:118px;
+  background:var(--paper);border-radius:50% 50% 0 0 / 45% 45% 0 0;
 }
 .hero-inner{position:relative;z-index:1;min-height:380px;display:flex;align-items:center}
 .hero-copy{width:min(760px,78%);padding:34px 0 68px 4%}
-.kicker{margin:0 0 10px;color:#77dff4;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;max-width:none}
-h1{font-size:clamp(1.65rem,3.1vw,2.45rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px;font-weight:800}
-.hero-copy p:not(.kicker){max-width:520px;color:#e0eaf3;font-size:.96rem;line-height:1.45;margin:0 0 18px}
+.kicker{
+  margin:0 0 10px;color:#77dff4;font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:800;max-width:none;
+  text-shadow:0 2px 10px rgba(0,0,0,0.9);
+}
+h1{
+  font-size:clamp(1.65rem,3.1vw,2.45rem);line-height:1.12;letter-spacing:-.035em;
+  margin:0 0 12px;font-weight:800;color:#ffffff;
+  text-shadow:0 2px 16px rgba(0,0,0,0.95);
+}
+.hero-copy p:not(.kicker){
+  max-width:520px;color:#f0f0f0;font-size:.96rem;line-height:1.45;margin:0 0 18px;
+  text-shadow:0 2px 12px rgba(0,0,0,0.95);
+}
+.hero-btn{display:inline-block;background:#1647a8;color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:9px 14px;border-radius:3px;box-shadow:0 5px 16px #001c5070;cursor:pointer;border:none}
+.hero-btn:hover{background:#2160cf}
 .hero-btn{display:inline-block;background:#1647a8;color:#fff;text-decoration:none;font-size:.8rem;font-weight:700;padding:9px 14px;border-radius:3px;box-shadow:0 5px 16px #001c5070;cursor:pointer;border:none}
 .hero-btn:hover{background:#2160cf}
 /* STICKY NAVIGATION */

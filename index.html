@@ -714,52 +714,6 @@ function closeLightbox() {
   }
 })();
   </script>
-<!-- Direct-Send Contact Popup Form -->
-<div id="contactModal" class="contact-modal" onclick="closeContactOutside(event)">
-  <div class="contact-card">
-    <button class="contact-close" onclick="closeContact()" aria-label="Close">&times;</button>
-    <h2>Get in Touch</h2>
-    <p>Send a message directly to my inbox—no need to open your email app.</p>
-
-    <form id="directContactForm" action="https://formsubmit.co/yadavkappil@gmail.com" method="POST">
-      <!-- FormSubmit Settings -->
-      <input type="hidden" name="_subject" value="New Message from Portfolio Website!">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-
-      <div class="contact-field">
-        <label for="cName">Your Name</label>
-        <input id="cName" type="text" name="name" placeholder="Dr. / Mr. / Ms. Name" required>
-      </div>
-
-      <div class="contact-field">
-        <label for="cEmail">Your Email</label>
-        <input id="cEmail" type="email" name="email" placeholder="you@example.com" required>
-      </div>
-
-      <div class="contact-field">
-        <label for="cSubject">Subject</label>
-        <input id="cSubject" type="text" name="subject" placeholder="Research Collaboration / Inquiry" required>
-      </div>
-
-      <div class="contact-field">
-        <label for="cMessage">Message</label>
-        <textarea id="cMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn" class="contact-submit">Send Message ↗</button>
-      <p id="formStatus" style="display:none; margin-top:12px; text-align:center !important; font-weight:600;"></p>
-    </form>
-
-    <div class="contact-profiles">
-      <a href="https://github.com/phykapilyadav" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/kapil-yadav-71a1b0191" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://orcid.org/0009-0000-2209-4333" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank" rel="noopener">ResearchGate</a>
-    </div>
-  </div>
-</div>
-
 <script>
   function openContact(e) {
     if (e) e.preventDefault();
@@ -774,7 +728,6 @@ function closeLightbox() {
     if (e.target.id === "contactModal") closeContact();
   }
 
-  // Sends the form in the background without leaving your website
   document.getElementById("directContactForm").addEventListener("submit", function(e) {
     e.preventDefault();
     const form = e.target;
@@ -787,23 +740,30 @@ function closeLightbox() {
 
     fetch("https://formsubmit.co/ajax/yadavkappil@gmail.com", {
       method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new FormData(form)
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
     })
-    .then(response => response.json())
-    .then(data => {
-      status.style.display = "block";
-      status.style.color = "#15803d";
-      status.textContent = "Message sent successfully! Thank you for reaching out.";
-      form.reset();
-      btn.disabled = false;
-      btn.textContent = "Send Message ↗";
-      setTimeout(closeContact, 2000);
+    .then(async response => {
+      const data = await response.json();
+      if (response.ok && (data.success === "true" || data.success === true)) {
+        status.style.display = "block";
+        status.style.color = "#15803d";
+        status.textContent = "Message sent! Check your Gmail inbox.";
+        form.reset();
+        setTimeout(closeContact, 2500);
+      } else {
+        throw new Error(data.message || "Submission rejected by FormSubmit.");
+      }
     })
     .catch(error => {
       status.style.display = "block";
       status.style.color = "#dc2626";
-      status.textContent = "Could not send right now. Please try again.";
+      status.textContent = "Error: " + error.message;
+    })
+    .finally(() => {
       btn.disabled = false;
       btn.textContent = "Send Message ↗";
     });

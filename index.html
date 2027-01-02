@@ -274,29 +274,26 @@ body p,
   text-align: justify !important;
   text-justify: inter-word !important;
 }
-  /* Animated Contact / Email Me Navigation Button */
+ /* Animated Email Me Nav Button */
 .nav-contact-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
   background: #1d4ed8;
-  color: #ffffff !important;
+  color: #fff !important;
   border-radius: 999px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  box-shadow: 0 2px 10px rgba(29, 78, 216, .25);
 }
-
 .nav-contact-btn:hover {
   transform: translateY(-2px) scale(1.04);
   background: #1e40af;
-  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, .35);
 }
-
 .nav-contact-dot {
   width: 7px;
   height: 7px;
@@ -304,53 +301,35 @@ body p,
   border-radius: 50%;
   animation: pulseDot 1.6s infinite;
 }
-
 @keyframes pulseDot {
-  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, .7); }
   70%  { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
   100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
 }
 
-/* Modal Backdrop & Slide-Up Animation */
+/* Modal Backdrop & Card */
 .contact-modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(15, 23, 42, .55);
   backdrop-filter: blur(4px);
   z-index: 9999;
   align-items: center;
   justify-content: center;
   padding: 16px;
 }
-
-.contact-modal.open {
-  display: flex;
-  animation: fadeInBg 0.25s ease forwards;
-}
-
+.contact-modal.open { display: flex; }
 .contact-card {
-  background: #ffffff;
+  background: #fff;
   color: #1e293b;
   width: 100%;
   max-width: 440px;
   border-radius: 14px;
   padding: 26px;
   position: relative;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-  animation: slideUpCard 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
 }
-
-@keyframes fadeInBg {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes slideUpCard {
-  from { opacity: 0; transform: translateY(24px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 .contact-close {
   position: absolute;
   top: 14px;
@@ -361,30 +340,10 @@ body p,
   color: #64748b;
   cursor: pointer;
 }
-
-.contact-card h2 {
-  margin: 0 0 6px;
-  font-size: 22px;
-}
-
-.contact-card p {
-  margin: 0 0 18px;
-  font-size: 13.5px;
-  color: #64748b;
-  text-align: left !important;
-}
-
-.contact-field {
-  margin-bottom: 13px;
-}
-
-.contact-field label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
+.contact-card h2 { margin: 0 0 6px; font-size: 22px; }
+.contact-card p { margin: 0 0 18px; font-size: 13.5px; color: #64748b; text-align: left !important; }
+.contact-field { margin-bottom: 13px; }
+.contact-field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
 .contact-field input,
 .contact-field textarea {
   width: 100%;
@@ -395,15 +354,12 @@ body p,
   font-size: 14px;
   box-sizing: border-box;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .contact-field input:focus,
 .contact-field textarea:focus {
   border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, .15);
 }
-
 .contact-submit {
   width: 100%;
   padding: 11px;
@@ -414,14 +370,8 @@ body p,
   font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease;
 }
-
-.contact-submit:hover {
-  background: #1e40af;
-  transform: translateY(-1px);
-}
-
+.contact-submit:hover { background: #1e40af; }
 .contact-profiles {
   margin-top: 16px;
   padding-top: 12px;
@@ -429,17 +379,8 @@ body p,
   text-align: center;
   font-size: 13px;
 }
-
-.contact-profiles a {
-  margin: 0 8px;
-  color: #1d4ed8;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.contact-profiles a:hover {
-  text-decoration: underline;
-}
+.contact-profiles a { margin: 0 8px; color: #1d4ed8; text-decoration: none; font-weight: 500; }
+.contact-profiles a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -478,9 +419,8 @@ body p,
    <a href="#methods" data-tab="methods">Skills</a>
    <a href="#education" data-tab="education">Education</a>
    <a href="#publication" data-tab="publication">Publication</a>
-   <a href="#contact" data-tab="contact">Contact</a>
-    <a class="nav-contact-btn" href="#email" onclick="openContact(event)">
-  <span class="nav-contact-dot"></span>  Email Me</a>
+   <a class="nav-contact-btn" href="#contact" onclick="openContact(event)">
+  <span class="nav-contact-dot"></span> Contact </a>
   </div>
  </div>
 </nav>
@@ -714,41 +654,42 @@ function closeLightbox() {
   }
 })();
   </script>
-<!-- Direct-Send Contact Popup Form -->
+<!-- Secure, Low-Memory Contact Modal -->
 <div id="contactModal" class="contact-modal" onclick="closeContactOutside(event)">
   <div class="contact-card">
-    <button class="contact-close" onclick="closeContact()" aria-label="Close">&times;</button>
+    <button class="contact-close" type="button" onclick="closeContact()" aria-label="Close">&times;</button>
     <h2>Get in Touch</h2>
-    <p>Send a message directly to my inbox—no need to open your email app.</p>
+    <p>Send a message directly to my inbox—encrypted over HTTPS.</p>
 
-    <form id="directContactForm" action="https://formsubmit.co/yadavkappil@gmail.com" method="POST">
-      <!-- FormSubmit Settings -->
+    <form action="https://formsubmit.co/yadavkappil@gmail.com" method="POST">
+      <!-- Honeypot spam trap (invisible to humans) -->
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <!-- FormSubmit options -->
       <input type="hidden" name="_subject" value="New Message from Portfolio Website!">
-      <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://phykapilyadav.github.io/">
 
       <div class="contact-field">
         <label for="cName">Your Name</label>
-        <input id="cName" type="text" name="name" placeholder="Dr. / Mr. / Ms. Name" required>
+        <input id="cName" type="text" name="name" placeholder="Dr. / Mr. / Ms. Name" maxlength="100" required>
       </div>
 
       <div class="contact-field">
         <label for="cEmail">Your Email</label>
-        <input id="cEmail" type="email" name="email" placeholder="you@example.com" required>
+        <input id="cEmail" type="email" name="email" placeholder="you@example.com" maxlength="120" required>
       </div>
 
       <div class="contact-field">
         <label for="cSubject">Subject</label>
-        <input id="cSubject" type="text" name="subject" placeholder="Research Collaboration / Inquiry" required>
+        <input id="cSubject" type="text" name="subject" placeholder="Research Collaboration / Inquiry" maxlength="150" required>
       </div>
 
       <div class="contact-field">
         <label for="cMessage">Message</label>
-        <textarea id="cMessage" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+        <textarea id="cMessage" name="message" rows="4" placeholder="Write your message here..." maxlength="2000" required></textarea>
       </div>
 
-      <button type="submit" id="submitBtn" class="contact-submit">Send Message ↗</button>
-      <p id="formStatus" style="display:none; margin-top:12px; text-align:center !important; font-weight:600;"></p>
+      <button type="submit" class="contact-submit">Send Message ↗</button>
     </form>
 
     <div class="contact-profiles">
@@ -761,106 +702,11 @@ function closeLightbox() {
 </div>
 
 <script>
-  function openContact(e) {
-    if (e) e.preventDefault();
-    document.getElementById("contactModal").classList.add("open");
-  }
-
-  function closeContact() {
-    document.getElementById("contactModal").classList.remove("open");
-  }
-
-  function closeContactOutside(e) {
-    if (e.target.id === "contactModal") closeContact();
-  }
-
-  // Sends the form in the background without leaving your website
-  document.getElementById("directContactForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    const form = e.target;
-    const btn = document.getElementById("submitBtn");
-    const status = document.getElementById("formStatus");
-
-    btn.disabled = true;
-    btn.textContent = "Sending...";
-    status.style.display = "none";
-
-    fetch("https://formsubmit.co/ajax/yadavkappil@gmail.com", {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new FormData(form)
-    })
-    .then(response => response.json())
-    .then(data => {
-      status.style.display = "block";
-      status.style.color = "#15803d";
-      status.textContent = "Message sent successfully! Thank you for reaching out.";
-      form.reset();
-      btn.disabled = false;
-      btn.textContent = "Send Message ↗";
-      setTimeout(closeContact, 2000);
-    })
-    .catch(error => {
-      status.style.display = "block";
-      status.style.color = "#dc2626";
-      status.textContent = "Could not send right now. Please try again.";
-      btn.disabled = false;
-      btn.textContent = "Send Message ↗";
-    });
-  });
-  function openContact(e) {
-    if (e) e.preventDefault();
-    document.getElementById("contactModal").classList.add("open");
-  }
-
-  function closeContact() {
-    document.getElementById("contactModal").classList.remove("open");
-  }
-
-  function closeContactOutside(e) {
-    if (e.target.id === "contactModal") closeContact();
-  }
-
-  document.getElementById("directContactForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    const form = e.target;
-    const btn = document.getElementById("submitBtn");
-    const status = document.getElementById("formStatus");
-
-    btn.disabled = true;
-    btn.textContent = "Sending...";
-    status.style.display = "none";
-
-    fetch("https://formsubmit.co/ajax/yadavkappil@gmail.com", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
-    })
-    .then(async response => {
-      const data = await response.json();
-      if (response.ok && (data.success === "true" || data.success === true)) {
-        status.style.display = "block";
-        status.style.color = "#15803d";
-        status.textContent = "Message sent! Check your Gmail inbox.";
-        form.reset();
-        setTimeout(closeContact, 2500);
-      } else {
-        throw new Error(data.message || "Submission rejected by FormSubmit.");
-      }
-    })
-    .catch(error => {
-      status.style.display = "block";
-      status.style.color = "#dc2626";
-      status.textContent = "Error: " + error.message;
-    })
-    .finally(() => {
-      btn.disabled = false;
-      btn.textContent = "Send Message ↗";
-    });
-  });
+  const modal = document.getElementById("contactModal");
+  function openContact(e) { if (e) e.preventDefault(); modal.classList.add("open"); }
+  function closeContact() { modal.classList.remove("open"); }
+  function closeContactOutside(e) { if (e.target === modal) closeContact(); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeContact(); });
 </script>
 </body>
 </html>

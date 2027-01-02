@@ -274,6 +274,172 @@ body p,
   text-align: justify !important;
   text-justify: inter-word !important;
 }
+  /* Animated Contact / Email Me Navigation Button */
+.nav-contact-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #1d4ed8;
+  color: #ffffff !important;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
+}
+
+.nav-contact-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: #1e40af;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+}
+
+.nav-contact-dot {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+  70%  { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+/* Modal Backdrop & Slide-Up Animation */
+.contact-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.contact-modal.open {
+  display: flex;
+  animation: fadeInBg 0.25s ease forwards;
+}
+
+.contact-card {
+  background: #ffffff;
+  color: #1e293b;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 14px;
+  padding: 26px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: slideUpCard 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUpCard {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.contact-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.contact-card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.contact-card p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: #64748b;
+  text-align: left !important;
+}
+
+.contact-field {
+  margin-bottom: 13px;
+}
+
+.contact-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.contact-submit {
+  width: 100%;
+  padding: 11px;
+  background: #1d4ed8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.contact-submit:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+.contact-profiles {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.contact-profiles a {
+  margin: 0 8px;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-profiles a:hover {
+  text-decoration: underline;
+}
 </style>
 </head>
 <body>
@@ -313,6 +479,8 @@ body p,
    <a href="#education" data-tab="education">Education</a>
    <a href="#publication" data-tab="publication">Publication</a>
    <a href="#contact" data-tab="contact">Contact</a>
+    <a class="nav-contact-btn" href="#email" onclick="openContact(event)">
+  <span class="nav-contact-dot"></span>  Email Me</a>
   </div>
  </div>
 </nav>
@@ -545,6 +713,75 @@ function closeLightbox() {
     document.querySelector('.hero')?.classList.add('ny-active');
   }
 })();
+  <!-- Contact Popup Form -->
+<div id="contactModal" class="contact-modal" onclick="closeContactOutside(event)">
+  <div class="contact-card">
+    <button class="contact-close" onclick="closeContact()" aria-label="Close">&times;</button>
+    <h2>Get in Touch</h2>
+    <p>Fill out the details below to open a pre-filled email in Gmail addressed to <strong>yadavkappil@gmail.com</strong>.</p>
+
+    <form onsubmit="sendToGmail(event)">
+      <div class="contact-field">
+        <label for="cName">Your Name</label>
+        <input id="cName" type="text" placeholder="Dr. / Mr. / Ms. Name" required>
+      </div>
+
+      <div class="contact-field">
+        <label for="cEmail">Your Email</label>
+        <input id="cEmail" type="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="contact-field">
+        <label for="cSubject">Subject</label>
+        <input id="cSubject" type="text" placeholder="Research Collaboration / Inquiry" required>
+      </div>
+
+      <div class="contact-field">
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" rows="4" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <button type="submit" class="contact-submit">Send via Gmail ↗</button>
+    </form>
+
+    <div class="contact-profiles">
+      <a href="https://github.com/phykapilyadav" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/kapil-yadav-71a1b0191" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://orcid.org/0009-0000-2209-4333" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Kapil-Yadav-24" target="_blank" rel="noopener">ResearchGate</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const YOUR_GMAIL = "yadavkappil@gmail.com";
+
+  function openContact(e) {
+    if (e) e.preventDefault();
+    document.getElementById("contactModal").classList.add("open");
+  }
+
+  function closeContact() {
+    document.getElementById("contactModal").classList.remove("open");
+  }
+
+  function closeContactOutside(e) {
+    if (e.target.id === "contactModal") closeContact();
+  }
+
+  function sendToGmail(e) {
+    e.preventDefault();
+    const name = document.getElementById("cName").value.trim();
+    const email = document.getElementById("cEmail").value.trim();
+    const subject = document.getElementById("cSubject").value.trim();
+    const message = document.getElementById("cMessage").value.trim();
+
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(YOUR_GMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.open(gmailUrl, "_blank");
+    closeContact();
+  }
 </script>
 </body>
 </html>
